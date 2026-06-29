@@ -835,6 +835,39 @@ textarea:focus {
   width: 100%;
 }
 
+.estimate-panel {
+  grid-template-columns: 0.72fr 1.28fr;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(22, 124, 128, 0.22);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #eef9f4 0%, #fffaf0 100%);
+}
+
+.estimate-panel div {
+  display: grid;
+  gap: 2px;
+}
+
+.estimate-panel span {
+  color: var(--teal-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.estimate-panel strong {
+  color: var(--ink);
+  font-size: 27px;
+  line-height: 1.12;
+}
+
+.estimate-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .form-note {
   margin: 0;
   color: var(--muted);
@@ -1027,5 +1060,8 @@ footer {
   .form {
     padding: 22px;
   }
+
+  .estimate-panel {
+    grid-template-columns: 1fr;
+  }
 }
-  

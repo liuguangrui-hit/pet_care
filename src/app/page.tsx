@@ -76,10 +76,46 @@ const contactItems = [
   ["微", "paopaw-grooming", "添加微信可发送宠物照片提前评估"],
 ] as const;
 
+const estimateMatrix = {
+  小型犬: {
+    基础沐浴: ["¥98-128", "约 45-60 分钟，含基础清洁、吹干和足底护理。"],
+    全套美容造型: ["¥198-268", "约 90-120 分钟，含基础洗护、造型沟通和全身修剪。"],
+    猫咪安心洗护: ["建议改选猫咪", "犬类更适合基础沐浴或全套美容造型。"],
+    "皮毛养护/开结": ["¥138-238", "按毛结范围、毛量和护理时长调整。"],
+  },
+  中大型犬: {
+    基础沐浴: ["¥158-238", "约 70-100 分钟，按体重、毛量和吹干时长浮动。"],
+    全套美容造型: ["¥298-468", "适合边牧、金毛、萨摩耶等，重毛量需到店确认。"],
+    猫咪安心洗护: ["建议改选猫咪", "犬类更适合基础沐浴或全套美容造型。"],
+    "皮毛养护/开结": ["¥238-520", "重度打结会先评估是否适合开结或局部修剪。"],
+  },
+  猫咪: {
+    基础沐浴: ["¥168-228", "安排猫咪安静时段，含专用洗护和低噪音吹干。"],
+    全套美容造型: ["¥228-328", "含基础洗护和局部修剪，需根据配合度确认。"],
+    猫咪安心洗护: ["¥168-238", "独立时段、猫咪专用用品，降低陌生气味刺激。"],
+    "皮毛养护/开结": ["¥198-360", "按打结位置、配合度和护理时长调整。"],
+  },
+  其他宠物: {
+    基础沐浴: ["需先评估", "请添加微信发送照片，工作人员会确认是否可接待。"],
+    全套美容造型: ["需先评估", "不同宠物护理流程差异较大，报价以沟通为准。"],
+    猫咪安心洗护: ["需先评估", "此项目主要面向猫咪，其他宠物请先发送照片。"],
+    "皮毛养护/开结": ["需先评估", "根据宠物品种、毛量和安全风险单独报价。"],
+  },
+} as const;
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [toastVisible, setToastVisible] = useState(false);
+  const [selectedPet, setSelectedPet] = useState("");
+  const [selectedService, setSelectedService] = useState("");
+
+  const estimate =
+    selectedPet && selectedService
+      ? estimateMatrix[selectedPet as keyof typeof estimateMatrix]?.[
+          selectedService as keyof (typeof estimateMatrix)[keyof typeof estimateMatrix]
+        ]
+      : null;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -96,6 +132,8 @@ export default function Home() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setToastVisible(true);
+    setSelectedPet("");
+    setSelectedService("");
     event.currentTarget.reset();
     window.setTimeout(() => setToastVisible(false), 4200);
   }
@@ -402,7 +440,7 @@ export default function Home() {
               </div>
               <div className="field">
                 <label htmlFor="pet">宠物类型</label>
-                <select id="pet" name="pet" required defaultValue="">
+                <select id="pet" name="pet" required value={selectedPet} onChange={(event) => setSelectedPet(event.target.value)}>
                   <option value="">请选择</option>
                   <option>小型犬</option>
                   <option>中大型犬</option>
@@ -412,7 +450,13 @@ export default function Home() {
               </div>
               <div className="field">
                 <label htmlFor="service">预约项目</label>
-                <select id="service" name="service" required defaultValue="">
+                <select
+                  id="service"
+                  name="service"
+                  required
+                  value={selectedService}
+                  onChange={(event) => setSelectedService(event.target.value)}
+                >
                   <option value="">请选择</option>
                   <option>基础沐浴</option>
                   <option>全套美容造型</option>
@@ -437,6 +481,13 @@ export default function Home() {
               <div className="field full">
                 <label htmlFor="note">宠物情况</label>
                 <textarea id="note" name="note" placeholder="例如：是否怕吹风、是否打结、近期皮肤状态等" />
+              </div>
+              <div className="estimate-panel field full" aria-live="polite">
+                <div>
+                  <span>预计价格</span>
+                  <strong>{estimate ? estimate[0] : "请选择宠物类型和预约项目"}</strong>
+                </div>
+                <p>{estimate ? estimate[1] : "价格会根据体型、毛量、打结程度和当天评估微调，提交预约前可先预估预算。"}</p>
               </div>
               <div className="field full">
                 <button className="primary-btn" type="submit">
