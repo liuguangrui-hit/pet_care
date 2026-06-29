@@ -468,6 +468,13 @@ export default function Home() {
                 <label htmlFor="date">期望日期</label>
                 <input id="date" name="date" type="date" required />
               </div>
+              <div className="estimate-panel field full" aria-live="polite">
+                <div>
+                  <span>预计价格</span>
+                  <strong>{estimate ? estimate[0] : "请选择宠物类型和预约项目"}</strong>
+                </div>
+                <p>{estimate ? estimate[1] : "价格会根据体型、毛量、打结程度和当天评估微调，提交预约前可先预估预算。"}</p>
+              </div>
               <div className="field">
                 <label htmlFor="time">期望时段</label>
                 <select id="time" name="time" required defaultValue="">
@@ -481,13 +488,6 @@ export default function Home() {
               <div className="field full">
                 <label htmlFor="note">宠物情况</label>
                 <textarea id="note" name="note" placeholder="例如：是否怕吹风、是否打结、近期皮肤状态等" />
-              </div>
-              <div className="estimate-panel field full" aria-live="polite">
-                <div>
-                  <span>预计价格</span>
-                  <strong>{estimate ? estimate[0] : "请选择宠物类型和预约项目"}</strong>
-                </div>
-                <p>{estimate ? estimate[1] : "价格会根据体型、毛量、打结程度和当天评估微调，提交预约前可先预估预算。"}</p>
               </div>
               <div className="field full">
                 <button className="primary-btn" type="submit">
