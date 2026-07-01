@@ -393,6 +393,14 @@ export default function Home() {
                     src="/assets/ntu-ccds-cartoon-map.png"
                     alt="NTU CCDS N3.1 附近楼群的卡通校园地图，爪印路线指向二楼北侧的宠物洗护店"
                   />
+                  <div className="map-toolbar">
+                    <span>NTU CCDS N3.1</span>
+                    <strong>二楼北侧</strong>
+                  </div>
+                  <div className="map-zoom" aria-hidden="true">
+                    <span>+</span>
+                    <span>-</span>
+                  </div>
                   <div className="map-label north">北 ↑</div>
                   <div className="map-label destination">
                     <strong>泡泡爪宠物洗护</strong>
