@@ -123,6 +123,15 @@ const reviews = [
   },
 ] as const;
 
+function getTomorrowDateValue() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  return tomorrow.toLocaleDateString("en-CA");
+}
+
+const defaultBookingTime = "10:00-12:00";
+
 const reviewLevels = [
   { value: "all", label: "全部评价" },
   { value: "5", label: "五星好评" },
@@ -569,7 +578,7 @@ export default function Home() {
               </div>
               <div className="field">
                 <label htmlFor="date">期望日期</label>
-                <input id="date" name="date" type="date" required />
+                <input id="date" name="date" type="date" required defaultValue={getTomorrowDateValue()} />
               </div>
               <div className="estimate-panel field full" aria-live="polite">
                 <div>
@@ -580,9 +589,9 @@ export default function Home() {
               </div>
               <div className="field">
                 <label htmlFor="time">期望时段</label>
-                <select id="time" name="time" required defaultValue="">
+                <select id="time" name="time" required defaultValue={defaultBookingTime}>
                   <option value="">请选择</option>
-                  <option>10:00-12:00</option>
+                  <option value={defaultBookingTime}>{defaultBookingTime}</option>
                   <option>13:00-15:00</option>
                   <option>15:00-17:00</option>
                   <option>18:00-20:00</option>
