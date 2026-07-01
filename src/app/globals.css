@@ -567,6 +567,55 @@ section {
   background: var(--cream);
 }
 
+.review-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -8px 0 24px;
+}
+
+.review-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.review-toolbar button:hover,
+.review-toolbar button.active {
+  border-color: rgba(35, 150, 143, 0.42);
+  color: #123c3d;
+  background: #e9f8f5;
+  transform: translateY(-1px);
+}
+
+.review-toolbar strong {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--teal);
+  font-size: 13px;
+  line-height: 1;
+}
+
 .review-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -574,20 +623,51 @@ section {
 }
 
 .review {
+  display: flex;
+  min-height: 236px;
+  flex-direction: column;
   padding: 24px;
+}
+
+.review-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.review-topline span {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: #385456;
+  background: #f4f7ef;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .stars {
   color: #d99718;
   font-size: 18px;
   letter-spacing: 0;
-  margin-bottom: 12px;
+  white-space: nowrap;
 }
 
 .person {
+  display: grid;
+  gap: 3px;
   margin-top: 18px;
   color: var(--ink);
+}
+
+.person strong {
   font-weight: 800;
+}
+
+.person span {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .location {
@@ -1056,6 +1136,10 @@ footer {
   .review-grid,
   .form {
     grid-template-columns: 1fr;
+  }
+
+  .review {
+    min-height: 236px;
   }
 
   .environment-slide,

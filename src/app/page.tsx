@@ -65,9 +65,69 @@ const prices = [
 ] as const;
 
 const reviews = [
-  ["家里比熊很怕吹风，这次居然没有崩溃。洗完毛很蓬，店员还提醒耳朵有点红。", "陈思颖"],
-  ["猫咪单独预约了安静时段，回来身上很干净，脚垫也修得很细，反馈照片很安心。", "林佳慧"],
-  ["造型没有剪太短，和沟通的一样。价格透明，打结加项也提前说清楚了。", "黄俊杰"],
+  {
+    rating: 5,
+    level: "五星好评",
+    text: "家里比熊很怕吹风，这次居然没有崩溃。洗完毛很蓬，店员还提醒耳朵有点红。",
+    person: "陈思颖",
+    pet: "比熊 · 奶盖",
+  },
+  {
+    rating: 5,
+    level: "五星好评",
+    text: "猫咪单独预约了安静时段，回来身上很干净，脚垫也修得很细，反馈照片很安心。",
+    person: "林佳慧",
+    pet: "英短 · 豆沙",
+  },
+  {
+    rating: 5,
+    level: "五星好评",
+    text: "造型没有剪太短，和沟通的一样。价格透明，打结加项也提前说清楚了。",
+    person: "黄俊杰",
+    pet: "泰迪 · 小栗",
+  },
+  {
+    rating: 5,
+    level: "五星好评",
+    text: "金毛毛量很大，以前吹不透会有味道。这次回家两天还是清爽的，耳朵也处理得很干净。",
+    person: "吴佩珊",
+    pet: "金毛 · Sunny",
+  },
+  {
+    rating: 4,
+    level: "四星满意",
+    text: "第一次带老年犬洗护，工作人员一直慢慢来，中途还给我发状态照片，整个过程很放心。",
+    person: "张嘉伟",
+    pet: "雪纳瑞 · 阿布",
+  },
+  {
+    rating: 4,
+    level: "四星满意",
+    text: "我家猫很敏感，店里没有混着狗狗排队，接回来的时候情绪很稳定，毛也顺了很多。",
+    person: "何雨晴",
+    pet: "布偶 · 糯米",
+  },
+  {
+    rating: 3,
+    level: "三星建议",
+    text: "预约接送很准时，洗完会说明皮肤干燥的位置和在家梳毛的方法，不只是洗完就结束。",
+    person: "周明轩",
+    pet: "柯基 · 饼干",
+  },
+  {
+    rating: 3,
+    level: "三星建议",
+    text: "店里环境比照片还干净，美容台和毛巾都分区摆放。狗狗回来香味很自然，不刺鼻。",
+    person: "郑雅婷",
+    pet: "博美 · 芝士",
+  },
+] as const;
+
+const reviewLevels = [
+  { value: "all", label: "全部评价" },
+  { value: "5", label: "五星好评" },
+  { value: "4", label: "四星满意" },
+  { value: "3", label: "三星建议" },
 ] as const;
 
 const contactItems = [
@@ -109,6 +169,7 @@ export default function Home() {
   const [toastVisible, setToastVisible] = useState(false);
   const [selectedPet, setSelectedPet] = useState("");
   const [selectedService, setSelectedService] = useState("");
+  const [selectedReviewLevel, setSelectedReviewLevel] = useState<(typeof reviewLevels)[number]["value"]>("all");
 
   const estimate =
     selectedPet && selectedService
@@ -116,6 +177,10 @@ export default function Home() {
           selectedService as keyof (typeof estimateMatrix)[keyof typeof estimateMatrix]
         ]
       : null;
+  const filteredReviews =
+    selectedReviewLevel === "all"
+      ? reviews
+      : reviews.filter((review) => String(review.rating) === selectedReviewLevel);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -346,12 +411,42 @@ export default function Home() {
               </div>
               <p>我们更在意洗护体验本身：不催、不吓、不粗暴，让每一次到店都更轻松。</p>
             </div>
+            <div className="review-toolbar" aria-label="评价等级筛选">
+              {reviewLevels.map((level) => {
+                const count =
+                  level.value === "all"
+                    ? reviews.length
+                    : reviews.filter((review) => String(review.rating) === level.value).length;
+
+                return (
+                  <button
+                    className={selectedReviewLevel === level.value ? "active" : ""}
+                    type="button"
+                    aria-pressed={selectedReviewLevel === level.value}
+                    key={level.value}
+                    onClick={() => setSelectedReviewLevel(level.value)}
+                  >
+                    <span>{level.label}</span>
+                    <strong>{count}</strong>
+                  </button>
+                );
+              })}
+            </div>
             <div className="review-grid">
-              {reviews.map(([text, person]) => (
-                <article className="review" key={person}>
-                  <div className="stars">★★★★★</div>
-                  <p>{text}</p>
-                  <div className="person">{person}</div>
+              {filteredReviews.map((review) => (
+                <article className="review" key={`${review.person}-${review.rating}`}>
+                  <div className="review-topline">
+                    <div className="stars" aria-label={`${review.rating} 星评价`}>
+                      {"★".repeat(review.rating)}
+                      {"☆".repeat(5 - review.rating)}
+                    </div>
+                    <span>{review.level}</span>
+                  </div>
+                  <p>{review.text}</p>
+                  <div className="person">
+                    <strong>{review.person}</strong>
+                    <span>{review.pet}</span>
+                  </div>
                 </article>
               ))}
             </div>
